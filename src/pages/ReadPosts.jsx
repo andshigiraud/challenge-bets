@@ -1,13 +1,26 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect } from 'react';
+import { supabase } from '../Client'
 import Card from '../components/Card'
+
 
 const ReadPosts = (props) => {
 
     const [posts, setPosts] = useState([])
 
+    const fetchPosts = async () => {
+        const {data} = await supabase
+            .from('Posts')
+            .select()
+            .order('created_at', { ascending: true })
+
+        // set state of posts
+        setPosts(data)
+    }
+
     useEffect(() => {
-        setPosts(props.data)
-    }, [props])
+        fetchPosts();
+    }, [])
+  
     
     return (
         <div className="ReadPosts">

@@ -7,12 +7,12 @@ import { supabase } from '../Client'
 
 const Card = (props) =>  {
 
-  const [count, setCount] = useState(props.betCount)
+  const [count, setCount] = useState(props.betCount || 0)
   const updateCount = async (event) => {
     event.preventDefault();
     await supabase
       .from('Posts')
-      .update({ bet_count: count + 1 })
+      .update({ betCount: count + 1 })
       .eq('id', props.id)
     
     setCount((count) => count + 1)
